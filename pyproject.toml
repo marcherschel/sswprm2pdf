@@ -1,0 +1,46 @@
+[project]
+name = "sswprm2pdf"
+version = "0.1.0"
+description = "Render Saal Design Software photobook projects (.sswprm) to shareable PDFs"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Marc Herschel", email = "marc@herschel.io" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "pillow>=10.0",
+]
+keywords = ["photobook", "saal", "sswprm", "pdf", "svg"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+]
+
+[project.urls]
+Homepage = "https://github.com/marcherschel/sswprm2pdf"
+Issues = "https://github.com/marcherschel/sswprm2pdf/issues"
+
+[project.scripts]
+sswprm2pdf = "sswprm2pdf.cli:main"
+sswprm-to-pdf = "sswprm2pdf.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pypdf>=5",
+]
+build = [
+    "pyinstaller>=6.10",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
